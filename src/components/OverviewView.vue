@@ -60,7 +60,7 @@ const facts = computed(() => {
             <a v-if="repoUrl" :href="repoUrl" target="_blank" rel="noopener"
                class="mt-4 inline-flex items-center gap-1.5 text-sm text-accent hover:underline">
                 Open {{ currentItem?.folder }} on GitHub
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /></svg>
             </a>
         </div>
     </section>
