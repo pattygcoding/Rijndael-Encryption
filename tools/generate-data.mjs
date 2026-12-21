@@ -35,7 +35,7 @@ const LANGUAGES = [
 const EXTRAS = [
     {
         id: "python-cryptography",
-        name: "Python (cryptography)",
+        name: "Python (crypto)",
         language: "Python",
         category: "Scripting",
         keySize: 256,
