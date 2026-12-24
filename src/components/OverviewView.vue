@@ -39,7 +39,7 @@ const facts = computed(() => {
                 <div v-for="fact in facts" :key="fact.label"
                      class="rounded-lg bg-ink-850 border border-line/5 px-4 py-3">
                     <p class="micro text-fg-dim">{{ fact.label }}</p>
-                    <p class="mt-1 text-sm font-mono break-words text-fg-soft">{{ fact.value }}</p>
+                    <p class="mt-1 text-sm break-words text-fg-soft">{{ fact.value }}</p>
                 </div>
             </div>
 
