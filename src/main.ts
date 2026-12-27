@@ -9,7 +9,7 @@ import "./styles/app.css";
 // (`/c/256/overview`) would resolve below the deployment root.  Pinning the icon to
 // the root keeps every route on the same file.
 for (const icon of document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]')) {
-    icon.href = APP_DIR + "logo.png";
+    icon.href = APP_DIR + "favicon.png";
 }
 
 // The 404.html shim parks a hop counter in sessionStorage so a junk path cannot
