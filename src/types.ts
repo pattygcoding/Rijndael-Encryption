@@ -3,6 +3,8 @@
 
 export type TabId = "code" | "overview" | "output";
 
+export type SortMode = "category" | "alpha";
+
 export interface Implementation {
     /** The implementation address slug, e.g. `c-128`. */
     id: string;

@@ -1,5 +1,5 @@
 import { computed, reactive } from "vue";
-import type { Implementation, LanguageEntry, TabId } from "../types";
+import type { Implementation, LanguageEntry, SortMode, TabId } from "../types";
 import * as data from "./data";
 
 export type MenuId = "category";
@@ -149,6 +149,9 @@ export const state = reactive({
     tab: "code" as TabId,
     query: "",
     category: "All",
+    sortMode: "category" as SortMode,
+    /** The landing page at the site root. */
+    home: false,
     sidebarOpen: false,
     openMenu: null as MenuId | null,
 });
@@ -250,6 +253,10 @@ function applySelection(langId: string, keySize: number): void {
     syncUrl("push");
 }
 
+export function setSortMode(mode: SortMode): void {
+    state.sortMode = mode;
+}
+
 export function selectLanguage(id: string): void {
     // Keep the current key size when the new language ships it.
     applySelection(id, keySizeFor(id));
@@ -318,10 +325,20 @@ export function initSession(): void {
     if (!data.hasData) {
         return;
     }
+    const params = new URLSearchParams(window.location.search || "");
+    const tail = window.location.pathname.slice(APP_DIR.length).replace(/\/+$/, "");
+    if ((tail === "" || tail === "index.html") && !params.has("lang")) {
+        state.home = true;
+        state.langId = null;
+        return;
+    }
     const target = locationState();
+    state.home = false;
     state.langId = target.langId ?? data.defaultLangId();
     state.keySize = resolvedKeySize(state.langId, target.keySize);
     state.tab = target.explicitTab ? target.tab : "code";
     syncUrl("replace");
     window.addEventListener("popstate", applyLocation);
 }
+
+export const entryUrl = computed<string>(() => stateUrl(data.defaultLangId() ?? "", data.defaultKeySize(data.defaultLangId()), "code"));

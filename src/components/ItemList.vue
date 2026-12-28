@@ -4,6 +4,9 @@ import type { LanguageEntry } from "../types";
 import { keySizeFor, listMessage, selectLanguage, state, stateUrl, visibleLanguages } from "../store/session";
 
 const groups = computed<{ name: string; items: LanguageEntry[] }[]>(() => {
+    if (state.sortMode === "alpha") {
+        return [{ name: "", items: [...visibleLanguages.value].sort((a, b) => a.name.localeCompare(b.name)) }];
+    }
     const byCategory: Record<string, LanguageEntry[]> = {};
     for (const language of visibleLanguages.value) {
         const name = language.category || "Other";
@@ -31,7 +34,7 @@ function onSelect(event: MouseEvent, id: string): void {
     <nav class="min-h-0 flex-1 overflow-y-auto px-1.5 pb-3" aria-label="Languages">
         <p v-if="visibleLanguages.length === 0" class="micro px-3 py-2 text-fg-dim">{{ listMessage }}</p>
         <template v-else v-for="group in groups" :key="group.name">
-            <div class="flex items-baseline justify-between px-2.5 pb-1 pt-3 text-[10px] leading-4 text-fg-dim">
+            <div v-if="group.name" class="flex items-baseline justify-between px-2.5 pb-1 pt-3 text-[10px] leading-4 text-fg-dim">
                 <span class="font-medium text-fg-muted">{{ group.name }}</span>
                 <span class="tabular-nums">{{ group.items.length }}</span>
             </div>
