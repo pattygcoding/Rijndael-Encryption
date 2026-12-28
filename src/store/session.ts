@@ -195,14 +195,14 @@ export const metaLine = computed<string>(() => {
         return "";
     }
     return (
-        (meta.entryCount ?? meta.languageCount) +
+        meta.languageCount +
         " languages · " +
         meta.implementationCount +
         " implementations\nAES-128 · AES-192 · AES-256"
     );
 });
 
-export const searchPlaceholder = "Search languages…";
+export const searchPlaceholder = "Search languages";
 
 // The category facet counts sidebar rows, so its numbers match the list.
 export const categoryOptions = computed<FacetOption[]>(() => {

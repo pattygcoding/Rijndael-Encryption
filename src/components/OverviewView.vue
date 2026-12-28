@@ -31,8 +31,8 @@ const facts = computed(() => {
                 This example encrypts a test message with a {{ currentItem.keySize }}-bit key using
                 <span class="text-fg-soft">{{ currentItem.api }}</span> in
                 <span class="text-fg-soft">{{ currentItem.mode }}</span> mode. The full, runnable source is
-                on the <span class="text-fg-soft">Source Code</span> tab, and the exact ciphertext it produces —
-                identical in every language — is on the <span class="text-fg-soft">Console Output</span> tab.
+                on the <span class="text-fg-soft">Source Code</span> tab, and the exact ciphertext it produces,
+                identical in every language, is on the <span class="text-fg-soft">Output</span> tab.
             </p>
 
             <div class="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -48,12 +48,12 @@ const facts = computed(() => {
                 <p class="mt-2 text-sm leading-relaxed text-fg-muted">
                     Rijndael is the block cipher selected as the Advanced Encryption Standard. AES is its
                     standardized subset: a fixed 128-bit block with a 128-, 192- or 256-bit key, applied
-                    here in one of the classic modes (CBC or CTR) with a fresh key per run.
+                    here in one of the classic modes (CBC or CTR).
                 </p>
                 <p class="mt-3 text-sm leading-relaxed text-fg-muted">
-                    Because every implementation generates a random key — and a random IV wherever the
-                    mode uses one — the ciphertext it prints changes on each run. That is why this
-                    showcase compares the source of each implementation rather than captured output.
+                    Every implementation runs the same fixed key, IV and plaintext, so all languages print
+                    the same ciphertext for a given key size. The test suite checks each printed value
+                    against tests/expected/aes-{{ currentItem?.keySize }}.txt.
                 </p>
             </div>
 
